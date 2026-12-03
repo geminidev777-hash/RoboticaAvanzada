@@ -1,0 +1,32 @@
+#VRML_SIM R2025a utf8
+
+PROTO VistaInspeccion [
+  field SFRotation rotation 0 0 1 -1.57079633
+] {
+  Display {
+    translation 0 0 1.80
+    rotation IS rotation
+    name "vista_inspeccion"
+    width 320
+    height 300
+    children [
+      Shape {
+        castShadows FALSE
+        isPickable FALSE
+        appearance Appearance {
+          material Material { emissiveColor 1 1 1 }
+          texture ImageTexture { filtering 0 }
+        }
+        geometry IndexedFaceSet {
+          coord Coordinate {
+            point [ -1.25 0.42 0, 1.25 0.42 0, 1.25 0.89 0, -1.25 0.89 0 ]
+          }
+          coordIndex [ 0 1 2 3 -1 ]
+          # La tarjeta sobre el robot muestra las 60 filas inferiores del Display.
+          texCoord TextureCoordinate { point [ 0 0, 1 0, 1 0.2, 0 0.2 ] }
+          texCoordIndex [ 0 1 2 3 -1 ]
+        }
+      }
+    ]
+  }
+}

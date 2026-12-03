@@ -1,0 +1,55 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+
+PROTO CuadriculaPiso [
+  field SFVec2f size 12 8
+  field SFVec2f origin 0 0
+] {
+  %<
+    const mitadX = fields.size.value.x / 2;
+    const mitadY = fields.size.value.y / 2;
+    const paso = 0.5;
+    const semiancho = 0.010;
+    const origen = fields.origin.value;
+    // Termina en líneas completas dentro del espacio libre entre muros.
+    const primeraX = Math.ceil((-mitadX - origen.x) / paso);
+    const ultimaX = Math.floor((mitadX - origen.x) / paso);
+    const primeraY = Math.ceil((-mitadY - origen.y) / paso);
+    const ultimaY = Math.floor((mitadY - origen.y) / paso);
+    const xmin = origen.x + primeraX * paso;
+    const xmax = origen.x + ultimaX * paso;
+    const ymin = origen.y + primeraY * paso;
+    const ymax = origen.y + ultimaY * paso;
+    const puntos = [];
+    const caras = [];
+    // Dibuja tiras horizontales y verticales cada medio metro desde el origen.
+    function tira(x0, y0, x1, y1) {
+      const indice = puntos.length;
+      puntos.push([x0, y0, 0.0015], [x1, y0, 0.0015], [x1, y1, 0.0015], [x0, y1, 0.0015]);
+      caras.push([indice, indice + 1, indice + 2, indice + 3, -1]);
+    }
+    for (let i = primeraX; i <= ultimaX; i++) {
+      const x = origen.x + i * paso;
+      tira(x - semiancho, ymin, x + semiancho, ymax);
+    }
+    for (let i = primeraY; i <= ultimaY; i++) {
+      const y = origen.y + i * paso;
+      tira(xmin, y - semiancho, xmax, y + semiancho);
+    }
+  >%
+  Shape {
+    castShadows FALSE
+    isPickable FALSE
+    appearance PBRAppearance {
+      baseColor 0.36 0.42 0.43
+      roughness 0.85
+      metalness 0
+    }
+    geometry IndexedFaceSet {
+      coord Coordinate {
+        point [ %<= puntos.map(p => p.join(" ")).join(", ") >% ]
+      }
+      coordIndex [ %<= caras.map(c => c.join(" ")).join(", ") >% ]
+    }
+  }
+}

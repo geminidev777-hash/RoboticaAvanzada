@@ -1,0 +1,487 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+EXTERNPROTO "../protos/EstanteModular.proto"
+EXTERNPROTO "../protos/PuestoInspeccion.proto"
+EXTERNPROTO "../protos/TrabajadorAlmacen.proto"
+EXTERNPROTO "../protos/CuadriculaPiso.proto"
+EXTERNPROTO "../protos/VistaInspeccion.proto"
+
+WorldInfo {
+  title "Almacen de inspeccion - Junin"
+  basicTimeStep 32
+  coordinateSystem "ENU"
+}
+Viewpoint {
+  orientation -0.426505711 0.34694791 0.83529637 1.947943515
+  position 2.15 -10.6 14.4
+  fieldOfView 1
+}
+Background {
+  skyColor [ 0.69 0.75 0.77 ]
+}
+DEF LUZ_PRINCIPAL DirectionalLight {
+  direction -0.35 0.50 -1
+  color 1 0.96 0.90
+  intensity 1.0
+  ambientIntensity 0.48
+  castShadows TRUE
+}
+DirectionalLight {
+  direction 0.6 -0.4 -1
+  color 0.85 0.93 1
+  intensity 0.65
+}
+
+DEF PISO Solid {
+  translation 0 0 -0.06
+  name "piso"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.48 0.51 0.5
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 12 8 0.12 }
+    }
+  ]
+  boundingObject Box { size 12 8 0.12 }
+}
+
+CuadriculaPiso {
+  size 11.76 7.76
+  origin -4.6 -2.55
+}
+
+# Origen en el centro de la base y letrero junto al rótulo BASE.
+DEF ORIGEN_PLANO Pose {
+  translation -4.6 -2.55 0.006
+  children [
+    Shape {
+      castShadows FALSE
+      isPickable FALSE
+      appearance DEF COLOR_ORIGEN PBRAppearance {
+        baseColor 0.18 0.38 0.42
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 0.22 0.025 0.002 }
+    }
+    Shape {
+      castShadows FALSE
+      isPickable FALSE
+      appearance USE COLOR_ORIGEN
+      geometry Box { size 0.025 0.22 0.002 }
+    }
+    Pose {
+      translation 0.78 -0.63 0
+      children [
+        Shape {
+          castShadows FALSE
+          isPickable FALSE
+          appearance PBRAppearance {
+            baseColorMap ImageTexture { url [ "textures/ORIGEN.png" ] }
+            roughness 0.9
+            metalness 0
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate { point [ -0.28 -0.12 0, 0.28 -0.12 0, 0.28 0.12 0, -0.28 0.12 0 ] }
+            coordIndex [ 0 1 2 3 -1 ]
+            texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+            texCoordIndex [ 0 1 2 3 -1 ]
+          }
+        }
+      ]
+    }
+  ]
+}
+
+# El monitor coloca la flecha sobre el piso al arrancar una misión.
+DEF VECTOR_TRAMO Shape {
+  castShadows FALSE
+  isPickable FALSE
+  appearance PBRAppearance {
+    baseColor 0.24 0.59 0.63
+    roughness 0.85
+    metalness 0
+  }
+  geometry IndexedFaceSet {
+    coord DEF PUNTOS_VECTOR Coordinate {
+      point [
+        0 -0.022 -0.14, 0.74 -0.022 -0.14, 0.74 0.022 -0.14, 0 0.022 -0.14,
+        0.74 -0.11 -0.14, 1 0 -0.14, 0.74 0.11 -0.14
+      ]
+    }
+    coordIndex [ 0 1 2 3 -1, 4 5 6 -1 ]
+  }
+}
+
+DEF MURO_N Solid {
+  translation 0 3.94 0.42
+  name "muro norte"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.64 0.64
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 12 0.12 0.84 }
+    }
+  ]
+  boundingObject Box { size 12 0.12 0.84 }
+}
+
+DEF MURO_S Solid {
+  translation 0 -3.94 0.42
+  name "muro sur"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.64 0.64
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 12 0.12 0.84 }
+    }
+  ]
+  boundingObject Box { size 12 0.12 0.84 }
+}
+
+DEF MURO_E Solid {
+  translation 5.94 0 0.42
+  name "muro este"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.64 0.64
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 0.12 7.76 0.84 }
+    }
+  ]
+  boundingObject Box { size 0.12 7.76 0.84 }
+}
+
+DEF MURO_O Solid {
+  translation -5.94 0 0.42
+  name "muro oeste"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.64 0.64
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box { size 0.12 7.76 0.84 }
+    }
+  ]
+  boundingObject Box { size 0.12 7.76 0.84 }
+}
+
+DEF ESTANTE_NO EstanteModular {
+  translation -1.94 1.26 0
+  name "estante NO"
+}
+
+DEF TRABAJADOR TrabajadorAlmacen {
+  translation -1.20 0.66 0
+  rotation 0 0 1 -1.57079633
+  name "trabajador junto al estante NO"
+}
+
+DEF ESTANTE_NE EstanteModular {
+  translation 1.94 1.26 0
+  name "estante NE"
+}
+
+DEF ESTANTE_SO EstanteModular {
+  translation -1.94 -1.26 0
+  name "estante SO"
+}
+
+DEF ESTANTE_SE EstanteModular {
+  translation 1.94 -1.26 0
+  name "estante SE"
+}
+
+DEF E1 PuestoInspeccion {
+  translation -5.35 0 0
+  rotation 0 0 1 0.00000000
+  name "E1"
+  conCaja TRUE
+}
+
+DEF E2 PuestoInspeccion {
+  translation 5.35 0 0
+  rotation 0 0 1 3.14159265
+  name "E2"
+  conCaja FALSE
+}
+
+DEF E3 PuestoInspeccion {
+  translation 2.0 -3.4 0
+  rotation 0 0 1 1.57079633
+  name "E3"
+  conCaja TRUE
+}
+
+DEF ROTULO_E1 Pose {
+  translation -5.26 -0.86 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture { url [ "textures/E1.png" ] }
+        metalness 0
+        roughness 0.9
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate { point [ -0.41 -0.18 0, 0.41 -0.18 0, 0.41 0.18 0, -0.41 0.18 0 ] }
+        coordIndex [ 0 1 2 3 -1 ]
+        texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+        texCoordIndex [ 0 1 2 3 -1 ]
+      }
+    }
+  ]
+}
+
+DEF ROTULO_E2 Pose {
+  translation 5.26 -0.86 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture { url [ "textures/E2.png" ] }
+        metalness 0
+        roughness 0.9
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate { point [ -0.41 -0.18 0, 0.41 -0.18 0, 0.41 0.18 0, -0.41 0.18 0 ] }
+        coordIndex [ 0 1 2 3 -1 ]
+        texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+        texCoordIndex [ 0 1 2 3 -1 ]
+      }
+    }
+  ]
+}
+
+DEF ROTULO_E3 Pose {
+  translation 3.0 -3.42 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture { url [ "textures/E3.png" ] }
+        metalness 0
+        roughness 0.9
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate { point [ -0.41 -0.18 0, 0.41 -0.18 0, 0.41 0.18 0, -0.41 0.18 0 ] }
+        coordIndex [ 0 1 2 3 -1 ]
+        texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+        texCoordIndex [ 0 1 2 3 -1 ]
+      }
+    }
+  ]
+}
+
+DEF ROTULO_BASE Pose {
+  translation -4.6 -3.18 0.003
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture { url [ "textures/BASE.png" ] }
+        metalness 0
+        roughness 0.9
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate { point [ -0.41 -0.18 0, 0.41 -0.18 0, 0.41 0.18 0, -0.41 0.18 0 ] }
+        coordIndex [ 0 1 2 3 -1 ]
+        texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+        texCoordIndex [ 0 1 2 3 -1 ]
+      }
+    }
+  ]
+}
+
+DEF CARRO_CRUCE Robot {
+  translation 0 2.72 0
+  name "carro de cruce"
+  controller "carro_cruce"
+  controllerArgs [ "ciclico" ]
+  children [
+    SliderJoint {
+      jointParameters JointParameters {
+        axis 0 -1 0
+      }
+      device [
+        LinearMotor {
+          name "desplazamiento"
+          maxPosition 2.72
+          maxVelocity 0.55
+          maxForce 120
+        }
+      ]
+      endPoint Solid {
+        name "carro movil"
+        children [
+          Pose {
+            translation 0 0 0.145
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.13 0.19 0.22
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.7 1.42 0.14 }
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.43
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.83 0.27 0.13
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.66 1.34 0.45 }
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.67
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.97 0.63 0.18
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.68 1.38 0.045 }
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.43
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.99 0.76 0.31
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.665 0.12 0.455 }
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.49
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.98 0.87 0.035
+                  metalness 0
+                  roughness 0.65
+                }
+                geometry Box { size 0.672 1.352 0.145 }
+              }
+            ]
+          }
+          Pose {
+            translation -0.235 -0.5 0.065
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.08 0.1 0.11
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.12 0.19 0.1 }
+              }
+            ]
+          }
+          Pose {
+            translation -0.235 0.5 0.065
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.08 0.1 0.11
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.12 0.19 0.1 }
+              }
+            ]
+          }
+          Pose {
+            translation 0.235 -0.5 0.065
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.08 0.1 0.11
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.12 0.19 0.1 }
+              }
+            ]
+          }
+          Pose {
+            translation 0.235 0.5 0.065
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.08 0.1 0.11
+                  roughness 0.85
+                  metalness 0
+                }
+                geometry Box { size 0.12 0.19 0.1 }
+              }
+            ]
+          }
+        ]
+        boundingObject Pose {
+          translation 0 0 0.355
+          children [ Box { size 0.70 1.42 0.68 } ]
+        }
+        physics Physics {
+          density -1
+          mass 7
+        }
+      }
+    }
+  ]
+}
+
+DEF AGV Pioneer3dx {
+  translation -4.6 -2.55 0.10
+  rotation 0 0 1 1.57079633
+  name "AGV de inspeccion"
+  controller "explorar"
+  supervisor FALSE
+  extensionSlot [
+    Camera {
+      translation 0.05 0 0.40
+      name "camara"
+      width 320
+      height 240
+      fieldOfView 1.05
+    }
+    Lidar {
+      translation 0 0 0.38
+      name "lidar"
+      projection "cylindrical"
+      horizontalResolution 360
+      numberOfLayers 1
+      fieldOfView 6.283185
+      verticalFieldOfView 0.10
+      minRange 0.07
+      maxRange 10
+    }
+    InertialUnit { name "imu" }
+    GPS { name "gps_referencia" }
+  ]
+}

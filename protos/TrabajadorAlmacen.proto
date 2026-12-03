@@ -1,0 +1,127 @@
+#VRML_SIM R2025a utf8
+# Operario con casco, chaleco reflectante y pantalón de trabajo.
+
+PROTO TrabajadorAlmacen [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "trabajador"
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Pose {
+        translation 0 0 1.03
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.14 0.88 0.16
+              metalness 0
+              roughness 0.8
+            }
+            geometry Box { size 0.235 0.36 0.44 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.119 -0.10 1.05
+        children [
+          DEF BANDA Shape {
+            appearance PBRAppearance {
+              baseColor 0.8 0.82 0.77
+              metalness 0
+              roughness 0.65
+            }
+            geometry Box { size 0.006 0.026 0.36 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.119 0.10 1.05
+        children [ USE BANDA ]
+      }
+      Pose {
+        translation 0 0 1.36
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.72 0.46 0.30
+              metalness 0
+              roughness 0.8
+            }
+            geometry Sphere { radius 0.12 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 1.49
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.99 0.84 0.035
+              metalness 0
+              roughness 0.55
+            }
+            geometry Sphere { radius 0.135 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 -0.23 1.01
+        children [
+          DEF BRAZO Shape {
+            appearance PBRAppearance {
+              baseColor 0.25 0.27 0.29
+              metalness 0
+              roughness 0.9
+            }
+            geometry Box { size 0.115 0.10 0.39 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.23 1.01
+        children [ USE BRAZO ]
+      }
+      Pose {
+        translation 0 -0.095 0.445
+        children [
+          DEF PIERNA Shape {
+            appearance PBRAppearance {
+              baseColor 0.09 0.19 0.65
+              metalness 0
+              roughness 0.8
+            }
+            geometry Box { size 0.14 0.151 0.75 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.095 0.445
+        children [ USE PIERNA ]
+      }
+      Pose {
+        translation 0.034 -0.095 0.045
+        children [
+          DEF BOTA Shape {
+            appearance PBRAppearance {
+              baseColor 0.11 0.12 0.15
+              metalness 0
+              roughness 0.92
+            }
+            geometry Box { size 0.20 0.155 0.09 }
+          }
+        ]
+      }
+      Pose {
+        translation 0.034 0.095 0.045
+        children [ USE BOTA ]
+      }
+    ]
+    boundingObject Pose {
+      translation 0 0 0.81
+      children [ Box { size 0.26 0.55 1.62 } ]
+    }
+  }
+}

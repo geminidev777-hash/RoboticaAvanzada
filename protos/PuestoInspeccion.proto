@@ -1,0 +1,125 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# Active o desactive conCaja en cada puesto del árbol de escena.
+EXTERNPROTO "CajaCarton.proto"
+
+PROTO PuestoInspeccion [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "puesto"
+  field SFBool conCaja TRUE
+] {
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Pose {
+        translation 0 0 0.125
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.53 0.39 0.24
+              roughness 0.85
+              metalness 0
+            }
+            geometry Box { size 0.84 1.02 0.13 }
+          }
+        ]
+      }
+      Pose {
+        translation -0.375 0 0.46
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.1 0.36 0.38
+              roughness 0.85
+              metalness 0
+            }
+            geometry Box { size 0.09 1.02 0.92 }
+          }
+        ]
+      }
+      %<
+        const nombre = fields.name.value;
+        if (["E1", "E2", "E3"].includes(nombre)) {
+      >%
+        # Letrero vertical en la parte superior del panel.
+        Pose {
+          translation -0.328 0 0.84
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [ %<= JSON.stringify("../worlds/textures/" + nombre + ".png") >% ]
+                }
+                metalness 0
+                roughness 0.9
+              }
+              geometry IndexedFaceSet {
+                coord Coordinate { point [ 0 -0.176 -0.077, 0 0.176 -0.077, 0 0.176 0.077, 0 -0.176 0.077 ] }
+                coordIndex [ 0 1 2 3 -1 ]
+                texCoord TextureCoordinate { point [ 0 0, 1 0, 1 1, 0 1 ] }
+                texCoordIndex [ 0 1 2 3 -1 ]
+              }
+            }
+          ]
+        }
+      %< } >%
+      Pose {
+        translation 0 -0.39 0.034
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.13 0.19 0.22
+              roughness 0.85
+              metalness 0
+            }
+            geometry Box { size 0.8 0.12 0.068 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.034
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.13 0.19 0.22
+              roughness 0.85
+              metalness 0
+            }
+            geometry Box { size 0.8 0.12 0.068 }
+          }
+        ]
+      }
+      Pose {
+        translation 0 0.39 0.034
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.13 0.19 0.22
+              roughness 0.85
+              metalness 0
+            }
+            geometry Box { size 0.8 0.12 0.068 }
+          }
+        ]
+      }
+      %< if (fields.conCaja.value) { >%
+        CajaCarton { translation 0.045 0 0.19 }
+      %< } >%
+    ]
+    boundingObject Group {
+      children [
+        Pose {
+          translation 0 0 0.095
+          children [ Box { size 0.84 1.02 0.19 } ]
+        }
+        Pose {
+          translation -0.375 0 0.46
+          children [ Box { size 0.09 1.02 0.92 } ]
+        }
+      ]
+    }
+  }
+}
